@@ -1,3 +1,5 @@
+package com.dpi.models;
+
 public class ParsedPacket {
     private String srcMac;
     private String destMac;
@@ -11,7 +13,6 @@ public class ParsedPacket {
     private int payloadOffset;
     private int payloadLength;
 
-    // Getters and Setters
     public String getSrcMac() {
         return srcMac;
     }

@@ -2,12 +2,14 @@ package com.dpi.models;
 
 public class Flow {
     private String sni;
-    private String appType;
+    private AppType appType;
     private boolean blocked;
     private int packetCount;
     private long byteCount;
 
-    // Getter and Setter methods
+    public Flow() {
+        this.appType = AppType.UNKNOWN;
+    }
 
     public String getSni() {
         return sni;
@@ -17,11 +19,11 @@ public class Flow {
         this.sni = sni;
     }
 
-    public String getAppType() {
+    public AppType getAppType() {
         return appType;
     }
 
-    public void setAppType(String appType) {
+    public void setAppType(AppType appType) {
         this.appType = appType;
     }
 
@@ -37,15 +39,12 @@ public class Flow {
         return packetCount;
     }
 
-    public void setPacketCount(int packetCount) {
-        this.packetCount = packetCount;
-    }
-
     public long getByteCount() {
         return byteCount;
     }
 
-    public void setByteCount(long byteCount) {
-        this.byteCount = byteCount;
+    public void registerPacket(int bytes) {
+        this.packetCount++;
+        this.byteCount += Math.max(bytes, 0);
     }
 }

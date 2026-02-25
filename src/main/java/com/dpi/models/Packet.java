@@ -1,12 +1,13 @@
-public class Packet {
-    private Object tuple;
-    private Object data;
-    private int length;
-    private String timestamp;
-    private Object parsed;
+package com.dpi.models;
 
-    // Constructor
-    public Packet(Object tuple, Object data, int length, String timestamp, Object parsed) {
+public class Packet {
+    private FiveTuple tuple;
+    private byte[] data;
+    private int length;
+    private long timestamp;
+    private ParsedPacket parsed;
+
+    public Packet(FiveTuple tuple, byte[] data, int length, long timestamp, ParsedPacket parsed) {
         this.tuple = tuple;
         this.data = data;
         this.length = length;
@@ -14,20 +15,19 @@ public class Packet {
         this.parsed = parsed;
     }
 
-    // Getters and setters
-    public Object getTuple() {
+    public FiveTuple getTuple() {
         return tuple;
     }
 
-    public void setTuple(Object tuple) {
+    public void setTuple(FiveTuple tuple) {
         this.tuple = tuple;
     }
 
-    public Object getData() {
+    public byte[] getData() {
         return data;
     }
 
-    public void setData(Object data) {
+    public void setData(byte[] data) {
         this.data = data;
     }
 
@@ -39,19 +39,19 @@ public class Packet {
         this.length = length;
     }
 
-    public String getTimestamp() {
+    public long getTimestamp() {
         return timestamp;
     }
 
-    public void setTimestamp(String timestamp) {
+    public void setTimestamp(long timestamp) {
         this.timestamp = timestamp;
     }
 
-    public Object getParsed() {
+    public ParsedPacket getParsed() {
         return parsed;
     }
 
-    public void setParsed(Object parsed) {
+    public void setParsed(ParsedPacket parsed) {
         this.parsed = parsed;
     }
 }
